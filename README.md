@@ -30,10 +30,10 @@ MindShield is a mobile-first student burnout prevention and well-being companion
 
 ## Running Locally
 
-**Prerequisites:** Node.js 20.19+ or 22+ (recommended: Node 22 LTS).
+**Prerequisites:** Node.js 20.19+, 22.12+, or 24+ (GitHub Actions builds with Node 24).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
