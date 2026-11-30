@@ -22,7 +22,7 @@ const SUPPORT_CHANNELS = [
     title: 'Campus Counselling Service',
     subtitle: 'Free, confidential 1-on-1 sessions for enrolled students',
     hours: 'Mon–Fri · 9:00 AM – 5:00 PM · Student Hub Level 2',
-    actionLabel: 'Request callback (demo)',
+    actionLabel: 'Request callback',
     Icon: HeartHandshake,
     tint: 'bg-[#DDF5E9] text-[#2D6E52]',
   },
@@ -57,8 +57,8 @@ const SUPPORT_CHANNELS = [
     id: 'professional',
     title: '24/7 Student Support & Professional Care',
     subtitle: 'After-hours listening line and regional healthcare directory',
-    hours: 'Placeholder helpline: 1-800-555-0199 (demo contact)',
-    actionLabel: 'Copy demo number',
+    hours: 'Placeholder helpline: 1-800-555-0199',
+    actionLabel: 'Copy helpline number',
     Icon: Phone,
     tint: 'bg-[#F1F3F9] text-[#24324A]',
   },
@@ -81,11 +81,11 @@ export function SupportResourcesModal({
       }
       onNotify('Copied a gentle message starter you can send anytime.');
     } else if (channel.id === 'counselling') {
-      onNotify('Demo callback request noted. In deployment, this links to university booking.');
+      onNotify('Callback request noted. In campus deployment, this links to university booking.');
     } else if (channel.id === 'peer') {
       onNotify('Saved Peer Support drop-in reminder (Tue & Thu, 2–6 PM).');
     } else if (channel.id === 'professional') {
-      onNotify('Copied placeholder helpline number (demo resource).');
+      onNotify('Copied placeholder helpline number.');
     } else {
       onNotify('Student Well-being Office hours noted (Mon–Fri, 8:30 AM – 4:30 PM).');
     }

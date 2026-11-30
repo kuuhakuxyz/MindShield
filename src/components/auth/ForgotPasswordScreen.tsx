@@ -78,7 +78,7 @@ export function ForgotPasswordScreen({
                 <p className="text-xs font-bold text-[#172338]">Prototype simulation</p>
                 <p className="text-xs text-[#5E687B] leading-relaxed">
                   No real email is sent in this frontend-only alpha. You can return to log in and
-                  use any valid email with a 6+ character password, or explore the demo directly.
+                  enter your university email and password to continue.
                 </p>
               </div>
 

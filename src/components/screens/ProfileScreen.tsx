@@ -82,7 +82,7 @@ export function ProfileScreen({
     setContactError(null);
     setContactOpen(false);
     setContactNote('');
-    onNotify('Support message noted (prototype demo). Thank you for sharing.');
+    onNotify('Support message noted. Thank you for sharing.');
   };
 
   return (
@@ -116,7 +116,6 @@ export function ProfileScreen({
             <p className="text-xs text-[#5E687B] mt-1">
               {user?.semester ?? STUDENT_PROFILE.semester} ·{' '}
               {user?.program ?? STUDENT_PROFILE.program}
-              {user?.isDemo ? ' · Demo access' : ''}
             </p>
           </div>
         </div>
@@ -406,12 +405,12 @@ export function ProfileScreen({
             </div>
           </section>
 
-          {/* Prototype & Session Controls */}
+          {/* Account & Local Data Controls */}
           <section className="rounded-[22px] bg-[#FAFBFD] border border-[#E9ECF2] p-4 space-y-3">
             <div>
-              <h2 className="text-sm font-bold text-[#172338]">Account &amp; prototype controls</h2>
+              <h2 className="text-sm font-bold text-[#172338]">Account &amp; local data</h2>
               <p className="text-xs text-[#5E687B] mt-0.5">
-                Switch accounts, replay the welcome tour, or restore sample data.
+                Replay the introduction, reset local data, or sign out of this device.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -429,7 +428,7 @@ export function ProfileScreen({
                 className="min-h-[44px] px-3.5 py-2 rounded-[14px] bg-white border border-[#DCE1EC] hover:bg-[#EFF2F7] text-xs font-semibold text-[#24324A] inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Reset demo data</span>
+                <span>Reset local data</span>
               </button>
             </div>
             <button
@@ -438,7 +437,7 @@ export function ProfileScreen({
               className="w-full min-h-[46px] px-4 py-2 rounded-[14px] bg-white border border-[#DCE1EC] hover:bg-[#FBF8F3] hover:border-[#E5CBB9] text-xs font-bold text-[#172338] inline-flex items-center justify-center gap-2 transition-colors"
             >
               <LogOut className="w-4 h-4 text-[#5E687B]" aria-hidden="true" />
-              <span>{user?.isDemo ? 'Exit demo to welcome' : 'Sign out'}</span>
+              <span>Sign out</span>
             </button>
           </section>
         </div>
@@ -475,16 +474,16 @@ export function ProfileScreen({
       >
         <p className="text-sm text-[#5A657A] leading-relaxed">
           This clears your saved check-in history and planner tasks stored locally in your browser.
-          You can reload the sample dataset anytime with &ldquo;Reset demo data.&rdquo;
+          You can restore the initial dataset anytime with &ldquo;Reset local data.&rdquo;
         </p>
       </ModalSheet>
 
-      {/* Reset Demo Data Confirmation Modal */}
+      {/* Reset Local Data Confirmation Modal */}
       <ModalSheet
         open={confirmResetOpen}
         onClose={() => setConfirmResetOpen(false)}
-        title="Reset prototype demo data?"
-        subtitle="Restores Alex's initial tasks, trends, check-ins, and settings."
+        title="Reset local wellness data?"
+        subtitle="Restores your initial tasks, trends, check-ins, and settings."
         maxWidthClass="max-w-md"
         footer={
           <div className="flex items-center justify-end gap-2.5">
@@ -503,14 +502,14 @@ export function ProfileScreen({
               }}
               className="min-h-[44px] px-4 py-2 rounded-xl bg-[#24324A] hover:bg-[#172338] text-white text-sm font-semibold"
             >
-              Reset demo data
+              Reset local data
             </button>
           </div>
         }
       >
         <p className="text-sm text-[#5A657A] leading-relaxed">
-          Your local changes will be replaced with the fresh MindShield alpha walkthrough dataset
-          (wellbeing signal 32/100, 4 deadlines, and 3 focus items).
+          Your local changes will be replaced with the default starting dataset (wellbeing signal
+          32/100, 4 deadlines, and 3 focus items).
         </p>
       </ModalSheet>
 

@@ -5,7 +5,6 @@ import {
   Eye,
   EyeOff,
   Lock,
-  Sparkles,
 } from 'lucide-react';
 import { UserAccount } from '../../types/mindshield';
 import {
@@ -20,7 +19,6 @@ interface LoginScreenProps {
   onBack: () => void;
   onGoToSignUp: () => void;
   onForgotPassword: (prefillEmail: string) => void;
-  onExploreDemo: () => void;
   onAuthSuccess: (user: UserAccount) => void;
 }
 
@@ -28,7 +26,6 @@ export function LoginScreen({
   onBack,
   onGoToSignUp,
   onForgotPassword,
-  onExploreDemo,
   onAuthSuccess,
 }: LoginScreenProps) {
   const [email, setEmail] = useState('');
@@ -71,15 +68,9 @@ export function LoginScreen({
     });
   };
 
-  const handleFillDemoCredentials = () => {
-    setEmail('alex.morgan@university.edu');
-    setPassword('MindShield2026!');
-    setErrors({});
-  };
-
   return (
-    <div className="min-h-screen bg-[#F6F7FB] text-[#253047] flex items-center justify-center sm:p-6">
-      <main className="w-full sm:max-w-[440px] min-h-screen sm:min-h-0 bg-white sm:rounded-[30px] sm:border sm:border-[#E9ECF2] sm:shadow-[0_20px_56px_rgba(23,35,56,0.08)] flex flex-col justify-between px-6 pt-5 pb-8 pb-safe animate-screen-in">
+    <div className="min-h-[100dvh] bg-[#F6F7FB] text-[#253047] flex items-center justify-center sm:p-6">
+      <main className="w-full sm:max-w-[440px] min-h-[100dvh] sm:min-h-0 bg-white sm:rounded-[30px] sm:border sm:border-[#E9ECF2] sm:shadow-[0_20px_56px_rgba(23,35,56,0.08)] flex flex-col justify-between px-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] animate-screen-in">
         <div>
           {/* Top Navigation */}
           <header className="flex items-center justify-between gap-3">
@@ -110,25 +101,8 @@ export function LoginScreen({
             </p>
           </div>
 
-          {/* Quick demo fill hint */}
-          <div className="mt-5 rounded-[16px] bg-[#E9E5FF]/45 border border-[#DDD6FE] px-3.5 py-2.5 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <Sparkles className="w-4 h-4 text-[#483BA8] shrink-0" aria-hidden="true" />
-              <span className="text-xs font-medium text-[#372B8A] truncate">
-                Testing the alpha prototype?
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={handleFillDemoCredentials}
-              className="min-h-[34px] px-2.5 rounded-[10px] bg-white hover:bg-[#F6F7FB] text-xs font-bold text-[#483BA8] whitespace-nowrap shrink-0 transition-colors"
-            >
-              Fill sample
-            </button>
-          </div>
-
           {/* Form */}
-          <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
             {/* University Email */}
             <div>
               <label
@@ -253,15 +227,8 @@ export function LoginScreen({
             <span>Continue with Google</span>
           </button>
 
-          {/* Guest / Demo & Sign up switch */}
-          <div className="mt-5 text-center space-y-2">
-            <button
-              type="button"
-              onClick={onExploreDemo}
-              className="min-h-[40px] px-4 rounded-[12px] text-sm font-bold text-[#483BA8] hover:bg-[#E9E5FF]/50 transition-colors"
-            >
-              Explore demo instead
-            </button>
+          {/* Sign up switch */}
+          <div className="mt-5 text-center">
             <p className="text-sm text-[#5E687B]">
               New to MindShield?{' '}
               <button
@@ -278,7 +245,7 @@ export function LoginScreen({
         <footer className="mt-6 pt-4 border-t border-[#EFF2F7] text-center">
           <p className="text-xs text-[#5E687B] inline-flex items-center justify-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-[#4D9B79]" aria-hidden="true" />
-            <span>Mock local authentication · No external servers</span>
+            <span>Private local authentication · No external servers</span>
           </p>
         </footer>
       </main>

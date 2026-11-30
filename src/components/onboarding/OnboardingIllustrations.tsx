@@ -12,7 +12,7 @@ export function SlidePatternsIllustration() {
       viewBox="0 0 340 248"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full max-w-[330px] h-auto mx-auto"
+      className="w-full max-w-[285px] sm:max-w-[310px] max-h-[29dvh] sm:max-h-[215px] h-auto mx-auto"
       role="img"
       aria-label="Illustration of a student resting calmly surrounded by floating sleep, screen time, and wellness cards"
     >
@@ -100,7 +100,7 @@ export function SlideWorkloadIllustration() {
       viewBox="0 0 340 248"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full max-w-[330px] h-auto mx-auto"
+      className="w-full max-w-[285px] sm:max-w-[310px] max-h-[29dvh] sm:max-h-[215px] h-auto mx-auto"
       role="img"
       aria-label="Illustration of a clean weekly academic planner with organized assignment cards and completion checkmarks"
     >
@@ -191,7 +191,7 @@ export function SlideSupportIllustration() {
       viewBox="0 0 340 248"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full max-w-[330px] h-auto mx-auto"
+      className="w-full max-w-[285px] sm:max-w-[310px] max-h-[29dvh] sm:max-h-[215px] h-auto mx-auto"
       role="img"
       aria-label="Illustration of a phone against a peaceful night sky displaying a gentle break reminder notification"
     >
@@ -257,7 +257,7 @@ export function WelcomeBalanceIllustration() {
       viewBox="0 0 340 210"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full max-w-[320px] h-auto mx-auto"
+      className="w-full max-w-[280px] sm:max-w-[310px] max-h-[26dvh] sm:max-h-[195px] h-auto mx-auto"
       role="img"
       aria-label="Illustration representing balance between university studies and personal well-being"
     >

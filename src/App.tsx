@@ -43,15 +43,15 @@ interface AuthSessionState {
   user: UserAccount | null;
 }
 
-const DEMO_USER: UserAccount = {
+const DEFAULT_STUDENT_USER: UserAccount = {
   name: STUDENT_PROFILE.name,
   firstName: STUDENT_PROFILE.firstName,
   initials: STUDENT_PROFILE.initials,
   email: STUDENT_PROFILE.email,
   semester: STUDENT_PROFILE.semester,
   program: STUDENT_PROFILE.program,
-  isDemo: true,
-  provider: 'demo',
+  isDemo: false,
+  provider: 'email',
 };
 
 function hasAutostartQuery(): boolean {
@@ -68,7 +68,7 @@ function loadInitialAuthSession(): AuthSessionState {
   if (hasAutostartQuery()) {
     return {
       hasCompletedOnboarding: true,
-      user: DEMO_USER,
+      user: DEFAULT_STUDENT_USER,
     };
   }
   try {
@@ -577,7 +577,7 @@ export default function App() {
     } catch {
       // ignore
     }
-    showToast('Demo data restored to Alex’s initial state.');
+    showToast('Local wellness data restored to initial state.');
   };
 
   const handleSplashComplete = useCallback(() => {
@@ -600,18 +600,10 @@ export default function App() {
       setActiveTab('home');
       setFlowScreen('app');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(
-        user.isDemo
-          ? 'Exploring MindShield in demo mode.'
-          : `Welcome, ${user.firstName}. Your student space is ready.`
-      );
+      showToast(`Welcome, ${user.firstName}. Your student space is ready.`);
     },
     [showToast]
   );
-
-  const handleExploreDemo = useCallback(() => {
-    handleAuthSuccess(DEMO_USER);
-  }, [handleAuthSuccess]);
 
   const handleSignOut = useCallback(() => {
     setAuthSession((prev) => ({ ...prev, hasCompletedOnboarding: true, user: null }));
@@ -625,7 +617,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const activeUser = authSession.user ?? DEMO_USER;
+  const activeUser = authSession.user ?? DEFAULT_STUDENT_USER;
 
   if (flowScreen === 'splash') {
     return (
@@ -657,7 +649,6 @@ export default function App() {
             setFlowScreen('login');
             window.scrollTo({ top: 0 });
           }}
-          onExploreDemo={handleExploreDemo}
           onReplayOnboarding={handleReplayOnboarding}
         />
         <Toast toast={toast} onDismiss={() => setToast(null)} />
@@ -688,7 +679,6 @@ export default function App() {
             setForgotPrefillEmail(prefill);
             setFlowScreen('forgot-password');
           }}
-          onExploreDemo={handleExploreDemo}
           onAuthSuccess={handleAuthSuccess}
         />
         <Toast toast={toast} onDismiss={() => setToast(null)} />

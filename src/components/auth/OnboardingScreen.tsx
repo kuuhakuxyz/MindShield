@@ -106,17 +106,17 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F7FB] text-[#253047] flex items-center justify-center sm:p-6">
+    <div className="min-h-[100dvh] w-full overflow-x-hidden bg-[#F6F7FB] text-[#253047] flex items-center justify-center sm:p-6">
       <main
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className="w-full sm:max-w-[440px] min-h-screen sm:min-h-[780px] bg-white sm:rounded-[30px] sm:border sm:border-[#E9ECF2] sm:shadow-[0_20px_56px_rgba(23,35,56,0.08)] flex flex-col justify-between px-6 pt-6 pb-8 pb-safe"
+        className="w-full sm:max-w-[440px] h-[100dvh] max-h-[100dvh] sm:h-auto sm:min-h-[720px] sm:max-h-[820px] bg-white sm:rounded-[30px] sm:border sm:border-[#E9ECF2] sm:shadow-[0_20px_56px_rgba(23,35,56,0.08)] flex flex-col justify-between px-5 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-hidden"
       >
         {/* Top bar */}
-        <header className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+        <header className="shrink-0 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
             <MindShieldLogo size="sm" variant="light" />
             <span className="text-[15px] font-extrabold tracking-tight text-[#172338]">
               MindShield
@@ -127,42 +127,41 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
             <button
               type="button"
               onClick={onFinish}
-              className="min-h-[44px] px-3 rounded-[12px] text-sm font-semibold text-[#5E687B] hover:text-[#172338] hover:bg-[#F6F7FB] transition-colors"
+              className="min-h-[40px] px-3 rounded-[12px] text-sm font-semibold text-[#5E687B] hover:text-[#172338] hover:bg-[#F6F7FB] transition-colors"
             >
               Skip
             </button>
           ) : (
-            <div className="h-[44px]" aria-hidden="true" />
+            <div className="h-[40px]" aria-hidden="true" />
           )}
         </header>
 
-        {/* Slide Body */}
+        {/* Slide Body: Illustration + Title + Description sized cleanly for mobile 100dvh */}
         <section
           key={slide.id}
           aria-live="polite"
-          className="flex-1 flex flex-col justify-center py-6 animate-screen-in"
+          className="flex-1 min-h-0 flex flex-col items-center justify-center gap-4 sm:gap-5 py-2 sm:py-4 animate-screen-in"
         >
           <div
-            className={`rounded-[26px] ${slide.accentBg} px-4 py-6 flex items-center justify-center min-h-[268px]`}
+            className={`w-full rounded-[22px] ${slide.accentBg} px-3 py-3 sm:px-4 sm:py-5 flex items-center justify-center shrink min-h-0`}
           >
             <Illustration />
           </div>
 
-          <div className="mt-7 text-center px-1 space-y-3">
-            <h1 className="text-[26px] font-extrabold tracking-tight text-[#172338] leading-snug">
+          <div className="text-center px-1 space-y-2 shrink-0">
+            <h1 className="text-[clamp(1.3rem,5.4vw,1.625rem)] font-extrabold tracking-tight text-[#172338] leading-snug">
               {slide.headline}
             </h1>
-            <p className="text-[15px] text-[#5E687B] leading-relaxed max-w-[330px] mx-auto">
+            <p className="text-[clamp(0.875rem,3.6vw,0.95rem)] text-[#5E687B] leading-relaxed max-w-[320px] mx-auto">
               {slide.description}
             </p>
           </div>
         </section>
 
-        {/* Footer Pagination & Navigation */}
-        <footer className="space-y-6">
-          {/* Pagination Dots + accessible step counter */}
-          <div className="flex flex-col items-center gap-2">
-            <div className="flex items-center gap-2" role="tablist" aria-label="Onboarding slides">
+        {/* Bottom-anchored Pagination & Primary CTA */}
+        <footer className="shrink-0 pt-2 space-y-3 sm:space-y-4">
+          <div className="flex flex-col items-center gap-1">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Onboarding slides">
               {SLIDES.map((s, idx) => {
                 const active = idx === currentIndex;
                 return (
@@ -173,7 +172,7 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
                     aria-selected={active}
                     aria-label={`Slide ${idx + 1} of ${SLIDES.length}: ${s.headline}`}
                     onClick={() => setCurrentIndex(idx)}
-                    className="min-h-[36px] min-w-[28px] flex items-center justify-center"
+                    className="min-h-[32px] min-w-[26px] flex items-center justify-center"
                   >
                     <span
                       className={`h-2 rounded-full transition-all duration-200 ${
@@ -189,13 +188,12 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
             </p>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {!isFirst && (
               <button
                 type="button"
                 onClick={goBack}
-                className="min-h-[50px] px-4 rounded-[16px] bg-[#F6F7FB] hover:bg-[#E9ECF2] active:scale-[0.98] text-[#24324A] text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all shrink-0"
+                className="min-h-[48px] sm:min-h-[50px] px-4 rounded-[16px] bg-[#F6F7FB] hover:bg-[#E9ECF2] active:scale-[0.98] text-[#24324A] text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Back</span>
@@ -205,9 +203,9 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
             <button
               type="button"
               onClick={goNext}
-              className="flex-1 min-h-[50px] px-6 rounded-[16px] bg-[#24324A] hover:bg-[#172338] active:scale-[0.985] text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(36,50,74,0.18)] transition-all"
+              className="flex-1 min-h-[48px] sm:min-h-[50px] px-6 rounded-[16px] bg-[#24324A] hover:bg-[#172338] active:scale-[0.985] text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(36,50,74,0.18)] transition-all"
             >
-              <span>{isLast ? 'Get Started' : 'Next'}</span>
+              <span>{isLast ? 'Get Started' : 'Continue'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>

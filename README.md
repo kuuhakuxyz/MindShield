@@ -8,12 +8,12 @@ MindShield is a mobile-first student burnout prevention and well-being companion
 
 ## Features
 
-- **First-Time Mobile Experience:** Animated MindShield splash screen, swipeable 3-slide onboarding tour, warm welcome screen, local sign-up with password strength feedback, log-in, password reset simulation, simulated Google student sign-in, and one-tap **Explore demo** access.
+- **First-Time Mobile Experience:** Animated MindShield splash screen, swipeable 3-slide onboarding tour, warm welcome screen, local sign-up with password strength feedback, log-in, password reset simulation, and simulated Google student sign-in.
 - **Well-being Dashboard (Home):** Simulated wellbeing signal gauge (0–100), daily sleep/screen/workload summary cards, personalized wind-down nudges, Today's focus checklist with undo, and a 7-day trend preview.
 - **Insights:** 7-day wellbeing trend chart, study vs. recreational screen-time breakdown, sleep comparison, workload density chart, and dismissible insight cards.
 - **Academic Planner:** Full CRUD assignment & deadline tracker with weekly busy-day cluster detection, filter views, and one-tap promotion to Today's focus.
 - **10-Second Daily Check-in:** Non-judgmental mood, sleep, workload, and reflection log with live signal updates and history management.
-- **Profile & Privacy Center:** Granular opt-in tracking switches, notification controls, JSON data export, local data deletion, demo reset, intro replay, and sign-out.
+- **Profile & Privacy Center:** Granular opt-in tracking switches, notification controls, JSON data export, local data deletion, local data reset, intro replay, and sign-out.
 
 ---
 
@@ -79,11 +79,10 @@ Once GitHub Actions is selected as the Pages source:
 
 ---
 
-## Demo Mode & Local Storage
+## Local Storage & Data Reset
 
-- Click **Explore demo** on the Welcome or Log-in screen (or append `?autostart=1` to the URL) to enter directly with sample student data (**Alex Morgan**).
 - All onboarding progress, mock account sessions, tasks, check-ins, and preferences are stored locally in your browser's `localStorage`.
-- You can restore the initial sample dataset anytime from **Profile → Reset demo data**.
+- You can restore the initial starting dataset anytime from **Profile → Reset local data**.
 
 ---
 

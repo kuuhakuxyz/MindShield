@@ -120,11 +120,7 @@ export function NavigationShell({
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-[#172338] truncate">{displayName}</p>
               <p className="text-xs text-[#5E687B] truncate">
-                {trackingPaused
-                  ? 'Tracking paused'
-                  : user?.isDemo
-                  ? 'Demo mode · SDG 3 & 4'
-                  : 'SDG 3 & 4 Companion'}
+                {trackingPaused ? 'Tracking paused' : 'SDG 3 & 4 Companion'}
               </p>
             </div>
           </button>
