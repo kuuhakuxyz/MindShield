@@ -1,0 +1,6 @@
+{
+  "name": "MindShield",
+  "description": "An AI-powered student burnout prevention and well-being companion app prototype supporting healthy academic routines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

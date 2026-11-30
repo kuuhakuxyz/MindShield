@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindShield — Redirecting</title>
+    <script>
+      (function () {
+        var repoBase = '/MindShield';
+        var path = window.location.pathname || '/';
+        var relative = path.indexOf(repoBase) === 0
+          ? path.slice(repoBase.length)
+          : path;
+        relative = relative.replace(/^\/+|\/+$/g, '');
+        var search = window.location.search || '';
+        var hash = relative ? '#/' + relative : (window.location.hash || '');
+        window.location.replace(repoBase + '/' + search + hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to MindShield…</p>
+  </body>
+</html>

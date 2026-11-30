@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-navy: #24324A;
+  --color-navy-deep: #172338;
+  --color-lavender-soft: #E9E5FF;
+  --color-lavender: #8578E8;
+  --color-mint-soft: #DDF5E9;
+  --color-mint: #4D9B79;
+  --color-sky-soft: #E3F0FC;
+  --color-sky: #6B9DD4;
+  --color-cream: #FBF8F3;
+  --color-canvas: #F6F7FB;
+  --color-surface: #FFFFFF;
+  --color-ink: #253047;
+  --color-muted: #5E687B;
+  --color-line: #E9ECF2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F7FB;
+    color: #253047;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #8578E8;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashLogoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowBreathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1.48);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.62);
+  }
+}
+
+.animate-screen-in {
+  animation: screenFadeIn 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-splash-logo {
+  animation: splashLogoIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-splash-title {
+  animation: splashTextIn 550ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.animate-splash-tagline {
+  animation: splashTextIn 550ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+.animate-glow-breathe {
+  animation: glowBreathe 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
